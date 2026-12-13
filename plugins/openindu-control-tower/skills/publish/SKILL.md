@@ -14,7 +14,6 @@ submodule and it ships independently. Use Aliyun ACR exclusively.
 Reuse the recorded release evidence. A standalone `/build` or `/publish`
 does not authorize the combined operation.
 
-
 Call `/principle` and `/route`. Load the release role. REASON: choose the exact
 manifest delta and rollback. EXECUTE: verify build evidence, edit the GitOps
 branch, submit its PR and read it back. Production apply remains human-only.
