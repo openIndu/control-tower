@@ -7,9 +7,17 @@ disable-model-invocation: true
 
 # /build — Image build and push (RULE 11 step ④)
 
+For an explicit website `/release`, follow the website repository's
+`.claude/commands/release.md` and use its `scripts/release.py` once.
+Backend, admin and portal share the website commit. Only Studio is a
+submodule and it ships independently. Use Aliyun ACR exclusively.
+Reuse the recorded release evidence. A standalone `/build` or `/publish`
+does not authorize the combined operation.
+
+
 Build a Docker image for an openIndu service and push it to the Aliyun Container Registry. This is step ④ of the RULE 11 delivery pipeline.
 
-**Call `/principle` first** (RULE 1). This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the docker-compose stack and submodule pointers. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
+**Call `/principle` first** (RULE 1). This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
 
 ---
 
@@ -73,14 +81,14 @@ local image ID in the manifest. The request's task ID follows
 
 ```bash
 # From the aggregate repo root (openindu-website). Note the build context is the
-# SUBMODULE directory, not the aggregate root:
+# component directory, not the aggregate root:
 docker build \
   --tag ${OPENINDU_REGISTRY}/openindu/<service>:<tag> \
   --file <service>/<Dockerfile-or-Dockerfile.k8s> \
   ./<service>
 ```
 
-The trailing `./<service>` matters. Each submodule carries its own `.dockerignore`; passing the aggregate root as context ignores those, sends every sibling submodule plus any local model/data directories to the daemon, and can turn a 10 MB layer push into a multi-GB one.
+The trailing `./<service>` matters. Each component carries its own `.dockerignore`; passing the aggregate root as context ignores those, sends every sibling submodule plus any local model/data directories to the daemon, and can turn a 10 MB layer push into a multi-GB one.
 
 For services outside the website aggregate, build from that repo's root with its own Dockerfile path.
 
@@ -133,7 +141,7 @@ The next step is ⑤ — create the infra-deploy PR to update the image tag in t
 - Create the infra-deploy PR (step ⑤ — use the `release` agent or do it manually)
 - Decide when to build (that's the `release` agent's coordination)
 
-> **In `openindu-website`, prefer that repo's own `/release` command.** It covers ④+⑤ in one pass (build/push, then the infra-deploy Gitee PR) and carries the aggregate's local details — `Dockerfile.k8s` selection, the dual `:latest` + SHA tag, the submodule build context, and the Gitee `pull/new/...` PR URL. This skill remains the generic step-④ path for repos with no aggregate-specific command.
+
 
 ## Troubleshooting
 
