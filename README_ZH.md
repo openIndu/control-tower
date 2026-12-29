@@ -211,11 +211,7 @@ control-tower/
 ├── .agents/skills/                       # Codex 本地发现入口（生成文件）
 ├── .codex-plugin/plugin.json             # Codex 插件 manifest
 │   ├── .claude-plugin/plugin.json
-<<<<<<< HEAD
-│   ├── skills/                      # 25 个 skill：principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup
-=======
 │   ├── skills/                      # 27 个 skill：principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup / session-verify / issue-verify-loop
->>>>>>> 4f7ced7 (feat(control-tower): add /issue-verify-loop orchestration skill (spec/015))
 │   ├── agents/                      # 20 个 agent（SDLC 角色，零业务绑定）
 │   ├── evals/                       # workflow-execution 回归评估
 │   ├── hooks/                       # 主干保护

@@ -243,7 +243,7 @@ control-tower/
 ├── .agents/skills/                       # Codex discovery entrypoints (generated)
 ├── .codex-plugin/plugin.json             # Codex plugin package manifest
 │   ├── .claude-plugin/plugin.json
-│   ├── skills/                      # 25 skills: principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup
+│   ├── skills/                      # 27 skills: principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup / session-verify / issue-verify-loop
 │   ├── agents/                      # 20 agents (SDLC roles, zero business binding)
 │   ├── evals/                       # workflow-execution regression suite
 │   ├── hooks/                       # Trunk protection
