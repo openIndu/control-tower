@@ -111,7 +111,7 @@ image target is registered, and `/publish` requires a matching GitOps manifest.
         │  · plugins/openindu-control-tower/    │
         │      ├─ 11 principles (sole src)│
         │      ├─ 20 SDLC role agents     │
-        │      ├─ 25 workflow skills      │
+        │      ├─ 28 workflow skills      │
         │      └─ trunk-protection hook   │
         │  · route.json (repo routing, data)│
         │  · spec/ revision/ design & change│
@@ -241,8 +241,6 @@ control-tower/
 ├── .claude/settings.json            # References the public plugin
 ├── .claude-plugin/marketplace.json  # Marketplace catalog
 ├── plugins/openindu-control-tower/       # ★ Canonical workflow and Claude Code plugin
-├── .agents/skills/                       # Codex discovery entrypoints (generated)
-├── .codex-plugin/plugin.json             # Codex plugin package manifest
 │   ├── .claude-plugin/plugin.json
 │   ├── skills/                      # 28 skills: principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup / session-verify / issue-verify-loop / doc-refactoring
 │   ├── agents/                      # 20 agents (SDLC roles, zero business binding)
@@ -250,6 +248,8 @@ control-tower/
 │   ├── hooks/                       # Trunk protection
 │   ├── reference/                   # route.json + manifest.yaml + coding-standards/
 │   └── README.md
+├── .agents/skills/                       # Codex discovery entrypoints (generated)
+├── .codex-plugin/plugin.json             # Codex plugin package manifest
 ├── scripts/                          # sync-route / check-roster / check-version-bump / detect-modules
 ├── .github/workflows/ci.yml
 ├── spec/                            # Feature designs

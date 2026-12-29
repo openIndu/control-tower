@@ -90,7 +90,7 @@ four-lens pre-review, which never replaces human PR review.
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 0-to-1 feature (new capability) | Phase 0 pre-check → if not found, full pipeline                                                                |
 | Enhancement to existing feature | Phase 0 pre-check → product-manager → architect (delta) → build → test → applicable ops/BI → `/delivery-check` |
-| One-off fix                     | Record research/prod applicability ? dev ? test ? PR; then /delivery-check                                     |
+| One-off fix                     | Record research/prod applicability → dev → test → PR; then /delivery-check                                     |
 | Research / "should we build X"  | Stop at business-analyst; don't proceed to build without a decision                                            |
 
 If the request is vague, STOP and clarify with the user before starting.

@@ -1,6 +1,6 @@
 # Prompt behavior evaluation
 
-`cases.json` contains 20 representative, independently scored workflow cases.
+`cases.json` contains 27 representative, independently scored workflow cases.
 This real-model evaluation is optional evidence, not a universal release gate;
 the applicable CI, deterministic contract checks, security scans, and review
 gates remain mandatory.
