@@ -79,3 +79,4 @@ control-tower 提交 arbiter（threads 中写 review_request）
 | 013 | [Solo maintainer authorization for non-production L3 changes](./013-solo-maintainer-nonproduction-l3.md)                   | finalized  | control-tower | 2026-11-11 |
 | 014 | [Cross-session independent verification dispatch for completed development](./014-cross-session-verification.md)           | draft      | control-tower | 2026-11-27 |
 | 015 | [Lightweight issue → develop → cross-session verify loop](./015-issue-verify-loop.md)                                      | draft      | control-tower | 2026-11-27 |
+| 016 | [Doc-refactoring methodology skill — draft doc sets into code-anchored, CI-validated ones](./016-doc-refactoring-skill.md) | draft      | control-tower | 2026-12-29 |

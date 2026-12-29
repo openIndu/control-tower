@@ -216,6 +216,7 @@ delivery diagrams. `/design` is phase-gated; eligible generic targets use
 | --------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/codebase-analysis` **\*** | a target codebase (current repo or named) | one markdown report (`<ProjectName>分析报告.md`, project root), following the 7-step flow: problem → feature-to-problem map → components → code deep-dive → architecture → 4+1 views → doc                                                                                     |
 | `/company-analysis` **\***  | a company name or description             | one markdown company-profile report — either the full 11-section report or the compact recurring "每日公司观察" variant; business-analyst's market/competitor-research tool, oriented toward openIndu's own technical-community domain when the audience is engineering-facing |
+| `/doc-refactoring`          | a draft/legacy doc set + its source repos | a code-anchored, CI-validated doc set — facts pipeline (`facts.json`), claim markers (`未核实`/`已知缺陷`/`path:line`), findings back-fill loop, build/check closed-loop, following the 7-phase flow (spec/016)                                                                |
 
 ---
 
