@@ -208,7 +208,7 @@ roster:
 coverage_notes:
   generic: "Fork ownership, empty repos, meta repos are declared per-repo in route.json (delivery_owner/status), not enumerated here."
 
-# ---- Skills (25) ----
+# ---- Skills (28) ----
 skills:
   - id: principle
     file: ../skills/principle/SKILL.md

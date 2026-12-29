@@ -17,13 +17,13 @@ Build a Docker image for an openIndu service and push it to the Aliyun Container
 
 Use `/route <service-name>` to get the service's `image` registry path. If no image field exists, this service doesn't produce a container image — stop.
 
-| Repo                        | Image registry path                              | Dockerfile location              |
-| --------------------------- | ------------------------------------------------ | -------------------------------- |
-| `openindu-backend`          | `${OPENINDU_REGISTRY}/openindu/openindu-backend` | `openIndu-backend/Dockerfile`    |
-| `openindu-admin`            | `${OPENINDU_REGISTRY}/openindu/openindu-admin`   | `openIndu-admin/Dockerfile.k8s`  |
-| `openindu-portal`           | `${OPENINDU_REGISTRY}/openindu/openindu-portal`  | `openIndu-portal/Dockerfile.k8s` |
-| Repo with a registered `image` in `/route` | use that exact image target | per its own release documentation |
-| Repo without a registered image target (including tooling-only repos) | none — stop | do not infer a registry or publish target |
+| Repo                                                                  | Image registry path                              | Dockerfile location                       |
+| --------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| `openindu-backend`                                                    | `${OPENINDU_REGISTRY}/openindu/openindu-backend` | `openIndu-backend/Dockerfile`             |
+| `openindu-admin`                                                      | `${OPENINDU_REGISTRY}/openindu/openindu-admin`   | `openIndu-admin/Dockerfile.k8s`           |
+| `openindu-portal`                                                     | `${OPENINDU_REGISTRY}/openindu/openindu-portal`  | `openIndu-portal/Dockerfile.k8s`          |
+| Repo with a registered `image` in `/route`                            | use that exact image target                      | per its own release documentation         |
+| Repo without a registered image target (including tooling-only repos) | none — stop                                      | do not infer a registry or publish target |
 
 > `${OPENINDU_REGISTRY}` is this deployment's Aliyun Container Registry host. It is deliberately not committed — export it in your shell or take it from your `docker login` target. The `${OPENINDU_PROD_DB_*}` placeholders in `route.json` work the same way (RULE 5.4: infrastructure endpoints are injected, never committed).
 

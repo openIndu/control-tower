@@ -122,7 +122,7 @@ stage checkpoints, write intents and recovery. The deterministic script is
 all downstream writes. Store a per-Issue task directory and never overwrite a
 shared business report.
 
-Every accepted implementation records research ? prod ? dev ? test, in that
+Every accepted implementation records research → prod → dev → test, in that
 order, before a PR write. Roles or `/autopilot` may implement these stages but
 cannot bypass their evidence gates. Research-only work stops with its decision;
 it does not count as an implemented Issue. Small fixes may record evidenced

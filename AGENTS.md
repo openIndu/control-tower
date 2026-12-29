@@ -44,7 +44,7 @@ Claude Code commands use `/name`. Codex skills use `$name` or the Codex skill pi
 
 ```mermaid
 graph TD
-    brain["control-tower (brain)<br/>marketplace.json + plugins/openindu-control-tower<br/>11 principles + 20 agents + 25 skills + hook"]
+    brain["control-tower (brain)<br/>marketplace.json + plugins/openindu-control-tower<br/>11 principles + 20 agents + 28 skills + hook"]
     settings["each repo's .claude/settings.json<br/>6-line reference → effective on clone → /plugin update pulls updates"]
     brain --> settings
     settings --> aggregate
@@ -141,7 +141,7 @@ Auto-detects team state: creates + spawns manager if absent; messages if manager
 
 ---
 
-## Commands & workflows (25 skills)
+## Commands & workflows (28 skills)
 
 Canonical instructions live at `plugins/openindu-control-tower/skills/<name>/SKILL.md`.
 Use `/<name>` in Claude Code and `$<name>` (or the skill picker) in Codex. The
@@ -232,7 +232,7 @@ control-tower/
 ├── .claude-plugin/marketplace.json  # marketplace catalog
 ├── plugins/openindu-control-tower/       # ★ canonical skills and Claude Code plugin
 │   ├── .claude-plugin/plugin.json
-│   ├── skills/                      # 25 canonical workflows shared by both clients
+│   ├── skills/                      # 28 canonical workflows shared by both clients
 │   ├── agents/                      # 20 agents (SDLC roles, zero business binding)
 │   ├── evals/                       # workflow-execution regression suite
 │   ├── hooks/                       # trunk protection (RULE 7)
