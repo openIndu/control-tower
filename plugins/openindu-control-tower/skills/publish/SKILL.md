@@ -7,6 +7,13 @@ disable-model-invocation: true
 
 # /publish — Publish through infra-deploy
 
+For an explicit website `/release`, follow the website repository's
+`.claude/commands/release.md` and use its `scripts/release.py` once.
+Backend, admin and portal share the website commit. Only Studio is a
+submodule and it ships independently. Use Aliyun ACR exclusively.
+Reuse the recorded release evidence. A standalone `/build` or `/publish`
+does not authorize the combined operation.
+
 Call `/principle` and `/route`. Load the release role. REASON: choose the exact
 manifest delta and rollback. EXECUTE: verify build evidence, edit the GitOps
 branch, submit its PR and read it back. Production apply remains human-only.

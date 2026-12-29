@@ -16,9 +16,10 @@
       "url": "https://github.com/openIndu/openindu-website",
       "phase": "aggregate",
       "type": "aggregate",
-      "submodules": ["openindu-backend", "openindu-admin", "openindu-portal"],
+      "submodules": ["openindu-studio"],
+      "components": ["openindu-backend", "openindu-admin", "openindu-portal", "openindu-sites"],
       "local_path_hint": "../openindu-website",
-      "description": "Aggregate dev repo: submodule-aggregates backend + admin + portal; docker-compose local stack; RULE 11 steps 4+5 entry is this repo's own /release command (not the plugin's /build)."
+      "description": "Website monorepo. Studio ships independently. Use scripts/release.py for an explicit /release to Aliyun ACR and a Gitee infra-deploy PR. Sites uses a separate instance template."
     },
     "openindu-backend": {
       "url": "https://github.com/openIndu/openindu-backend",
