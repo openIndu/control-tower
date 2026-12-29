@@ -1,10 +1,10 @@
 ---
 spec_id: 007-roster-and-backlog-reconciliation
 title: 协调 spec 001/002/003 的过时结论——定稿现行 20 席编制，标记 003 为 superseded
-status: finalized # draft | under_review | revision_required | finalized | superseded
+status: superseded # draft | under_review | revision_required | finalized | superseded
 author: control-tower
 created: 2026-11-02
-updated: 2026-11-02
+updated: 2026-12-29
 supersedes: 003-agent-org-design
 related_repos:
   - control-tower

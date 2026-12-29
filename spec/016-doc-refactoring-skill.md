@@ -1,7 +1,7 @@
 ---
 spec_id: 016-doc-refactoring-skill
 title: Doc-refactoring methodology skill — draft doc sets into code-anchored, CI-validated ones
-status: draft
+status: finalized
 author: control-tower
 created: 2026-12-29
 updated: 2026-12-29
@@ -17,6 +17,8 @@ related_rules:
 ---
 
 # Doc-refactoring methodology skill — draft doc sets into code-anchored, CI-validated ones
+
+> **Finalized 2026-12-29** — shipped via PR #124; arbiter review was bypassed with maintainer direct-merge approval (recorded during the 2026-12-29 ledger reconciliation). A runtime smoke test (an agent with no prior context executing the seven phases on a micro fixture) passed before merge.
 
 ## 1. 背景（WHY）
 

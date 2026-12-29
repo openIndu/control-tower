@@ -1,10 +1,10 @@
 ---
 spec_id: 014-cross-session-verification
 title: Cross-session independent verification dispatch for completed development
-status: draft
+status: finalized
 author: control-tower
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-29
 supersedes:
 related_repos:
   - control-tower
@@ -17,6 +17,8 @@ related_rules:
 ---
 
 # Cross-session independent verification dispatch for completed development
+
+> **Finalized 2026-12-29** — shipped via PR #121; arbiter review was bypassed with maintainer direct-merge approval (recorded during the 2026-12-29 ledger reconciliation). Validated in production by the openindu-website 2026-11-23/24 batch.
 
 ## 1. 背景（WHY）
 
