@@ -56,6 +56,11 @@ const VALID_ROLES = [
   "insight",
 ];
 const DESIGN_ROLES = ["ideation", "design"];
+// Declared before first use: the frontmatter loop below pushes into it.
+// (Previously declared at line ~134, after the loop — a latent TDZ crash
+// that would turn any real failure into a ReferenceError instead of a
+// readable report. Audit 2026-12-29.)
+const failures = [];
 for (const f of agentFiles) {
   const fm = parseFrontmatter(readText(join(agentsDir, f)));
   const id = fm.name || f.replace(/\.md$/, "");
@@ -130,8 +135,6 @@ const manifestTotal = totalMatch ? parseInt(totalMatch[1], 10) : null;
 
 const agentCount = agentFiles.length;
 const expectedTotal = manifestTotal || agentCount;
-
-let failures = [];
 
 // 校验 1：文件数 == manifest roster.total
 if (manifestTotal && manifestTotal !== agentCount) {

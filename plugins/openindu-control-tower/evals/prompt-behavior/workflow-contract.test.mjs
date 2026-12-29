@@ -28,6 +28,21 @@ test("prompt behavior suite has twenty-seven unique, scored scenarios", () => {
   }
 });
 
+test("prompt-behavior README advertises the real case count", () => {
+  const readme = readFileSync(new URL("./README.md", import.meta.url), "utf8");
+  const claimed = [...readme.matchAll(/contains (\d+) representative/g)].map(
+    (m) => Number(m[1]),
+  );
+  assert.ok(claimed.length > 0, "README should state the case count");
+  for (const n of claimed) {
+    assert.equal(
+      n,
+      cases.length,
+      `README claims ${n} cases but cases.json has ${cases.length}`,
+    );
+  }
+});
+
 test("SM-1 evaluation cases cover its grant and every hard exclusion", () => {
   const byId = new Map(cases.map((item) => [item.id, item]));
   const expected = {
