@@ -4,7 +4,7 @@ slug: ledger-backfill
 type: other
 related_spec: —
 author: control-tower (Claude)
-pr: openIndu/control-tower#TBD
+pr: openIndu/control-tower#129
 ---
 
 # 治理台账回填：#120–#126 revision 记录与索引闭合
