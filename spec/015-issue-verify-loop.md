@@ -1,10 +1,10 @@
 ---
 spec_id: 015-issue-verify-loop
 title: Lightweight issue → develop → cross-session verify loop
-status: draft
+status: finalized
 author: control-tower
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-29
 supersedes:
 related_repos:
   - control-tower
@@ -17,6 +17,8 @@ related_rules:
 ---
 
 # Lightweight issue → develop → cross-session verify loop
+
+> **Finalized 2026-12-29** — shipped via PR #122; arbiter review was bypassed with maintainer direct-merge approval (recorded during the 2026-12-29 ledger reconciliation).
 
 ## 1. 背景（WHY）
 

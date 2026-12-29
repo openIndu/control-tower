@@ -4,7 +4,7 @@ slug: solo-maintainer-local-l3
 type: principle
 related_spec: 013-solo-maintainer-nonproduction-l3
 author: control-tower
-pr: pending
+pr: openIndu/control-tower#119
 ---
 
 # Allow sole-owner approval for isolated local permission-code work

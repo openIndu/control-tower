@@ -45,6 +45,7 @@ Available immediately after onboarding:
 | `/build`                    | Build and push a Docker image for an openIndu service (RULE 11 step 4)                                                  |
 | `/codebase-analysis`        | Reverse-engineer and document an unfamiliar codebase                                                                    |
 | `/company-analysis`         | Research and profile a company — business-analyst's market/competitor-research tool                                     |
+| `/doc-refactoring`          | Refactor a draft/legacy doc set into a code-anchored, CI-validated one (spec/016)                                       |
 | `/retro`                    | Consolidate session errors into durable lessons; governance gaps become proposals, not edits                            |
 | `/git-commit-push`          | Commit, push and open a PR under the repository's own rules                                                             |
 | `/cleanup`                  | Session close-out: file deliverables, fix references, delete throwaways after confirmation                              |
@@ -110,7 +111,7 @@ image target is registered, and `/publish` requires a matching GitOps manifest.
         │  · plugins/openindu-control-tower/    │
         │      ├─ 11 principles (sole src)│
         │      ├─ 20 SDLC role agents     │
-        │      ├─ 25 workflow skills      │
+        │      ├─ 28 workflow skills      │
         │      └─ trunk-protection hook   │
         │  · route.json (repo routing, data)│
         │  · spec/ revision/ design & change│
@@ -240,15 +241,15 @@ control-tower/
 ├── .claude/settings.json            # References the public plugin
 ├── .claude-plugin/marketplace.json  # Marketplace catalog
 ├── plugins/openindu-control-tower/       # ★ Canonical workflow and Claude Code plugin
-├── .agents/skills/                       # Codex discovery entrypoints (generated)
-├── .codex-plugin/plugin.json             # Codex plugin package manifest
 │   ├── .claude-plugin/plugin.json
-│   ├── skills/                      # 25 skills: principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup
+│   ├── skills/                      # 28 skills: principle / adopt / launch / design / autopilot / memory / design-md / delivery-check / route / spec-new / revision-new / codebase-analysis / build / company-analysis / dev / dev_issue / prod / publish / research / test / issue-pipeline / pr_merge / retro / git-commit-push / cleanup / session-verify / issue-verify-loop / doc-refactoring
 │   ├── agents/                      # 20 agents (SDLC roles, zero business binding)
 │   ├── evals/                       # workflow-execution regression suite
 │   ├── hooks/                       # Trunk protection
 │   ├── reference/                   # route.json + manifest.yaml + coding-standards/
 │   └── README.md
+├── .agents/skills/                       # Codex discovery entrypoints (generated)
+├── .codex-plugin/plugin.json             # Codex plugin package manifest
 ├── scripts/                          # sync-route / check-roster / check-version-bump / detect-modules
 ├── .github/workflows/ci.yml
 ├── spec/                            # Feature designs

@@ -208,7 +208,7 @@ roster:
 coverage_notes:
   generic: "Fork ownership, empty repos, meta repos are declared per-repo in route.json (delivery_owner/status), not enumerated here."
 
-# ---- Skills (25) ----
+# ---- Skills (28) ----
 skills:
   - id: principle
     file: ../skills/principle/SKILL.md
@@ -237,6 +237,9 @@ skills:
   - id: codebase-analysis
     file: ../skills/codebase-analysis/SKILL.md
     description: "7-step codebase analysis methodology (used by codebase-analyst)"
+  - id: doc-refactoring
+    file: ../skills/doc-refactoring/SKILL.md
+    description: "Draft/legacy doc sets → code-anchored, CI-validated ones; 7-phase methodology (skeleton salvage, baseline pinning, facts extraction, research layer, registry writing, claim markers, build/check loop)"
   - id: autopilot
     file: ../skills/autopilot/SKILL.md
     description: "Tiered autonomous SDLC (L0 human / L1 semi / L2 staging-auto / L3 sandbox-full); wraps /design with a STOP policy"

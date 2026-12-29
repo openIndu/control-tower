@@ -14,7 +14,6 @@ submodule and it ships independently. Use Aliyun ACR exclusively.
 Reuse the recorded release evidence. A standalone `/build` or `/publish`
 does not authorize the combined operation.
 
-
 Build a Docker image for an openIndu service and push it to the Aliyun Container Registry. This is step ④ of the RULE 11 delivery pipeline.
 
 **Call `/principle` first** (RULE 1). This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
@@ -25,13 +24,13 @@ Build a Docker image for an openIndu service and push it to the Aliyun Container
 
 Use `/route <service-name>` to get the service's `image` registry path. If no image field exists, this service doesn't produce a container image — stop.
 
-| Repo                        | Image registry path                              | Dockerfile location              |
-| --------------------------- | ------------------------------------------------ | -------------------------------- |
-| `openindu-backend`          | `${OPENINDU_REGISTRY}/openindu/openindu-backend` | `openIndu-backend/Dockerfile`    |
-| `openindu-admin`            | `${OPENINDU_REGISTRY}/openindu/openindu-admin`   | `openIndu-admin/Dockerfile.k8s`  |
-| `openindu-portal`           | `${OPENINDU_REGISTRY}/openindu/openindu-portal`  | `openIndu-portal/Dockerfile.k8s` |
-| Repo with a registered `image` in `/route` | use that exact image target | per its own release documentation |
-| Repo without a registered image target (including tooling-only repos) | none — stop | do not infer a registry or publish target |
+| Repo                                                                  | Image registry path                              | Dockerfile location                       |
+| --------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| `openindu-backend`                                                    | `${OPENINDU_REGISTRY}/openindu/openindu-backend` | `openIndu-backend/Dockerfile`             |
+| `openindu-admin`                                                      | `${OPENINDU_REGISTRY}/openindu/openindu-admin`   | `openIndu-admin/Dockerfile.k8s`           |
+| `openindu-portal`                                                     | `${OPENINDU_REGISTRY}/openindu/openindu-portal`  | `openIndu-portal/Dockerfile.k8s`          |
+| Repo with a registered `image` in `/route`                            | use that exact image target                      | per its own release documentation         |
+| Repo without a registered image target (including tooling-only repos) | none — stop                                      | do not infer a registry or publish target |
 
 > `${OPENINDU_REGISTRY}` is this deployment's Aliyun Container Registry host. It is deliberately not committed — export it in your shell or take it from your `docker login` target. The `${OPENINDU_PROD_DB_*}` placeholders in `route.json` work the same way (RULE 5.4: infrastructure endpoints are injected, never committed).
 
@@ -140,8 +139,6 @@ The next step is ⑤ — create the infra-deploy PR to update the image tag in t
 - Run `kubectl apply` (step ⑥ is human-only)
 - Create the infra-deploy PR (step ⑤ — use the `release` agent or do it manually)
 - Decide when to build (that's the `release` agent's coordination)
-
-
 
 ## Troubleshooting
 
