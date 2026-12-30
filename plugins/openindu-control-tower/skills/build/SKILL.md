@@ -7,6 +7,8 @@ disable-model-invocation: true
 
 # /build — Image build and push (RULE 11 step ④)
 
+**Call `/principle` first** (RULE 1).
+
 For an explicit website `/release`, follow the website repository's
 `.claude/commands/release.md` and use its `scripts/release.py` once.
 Backend, admin and portal share the website commit. Only Studio is a
@@ -20,7 +22,7 @@ authorize the combined operation.
 
 Build a Docker image for an openIndu service and push it to the Aliyun Container Registry. This is step ④ of the RULE 11 delivery pipeline.
 
-**Call `/principle` first** (RULE 1). This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
+This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
 
 ---
 
