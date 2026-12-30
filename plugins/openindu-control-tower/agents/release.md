@@ -36,6 +36,14 @@ openIndu is a submodule-aggregate architecture — a sub-repo fix doesn't reach 
 
 A fix is "done" only when all six are checked. Report completeness with `/delivery-check`.
 
+After step ④, continue through step ⑤ before reporting the release as ready.
+The image push alone is not a completed release. Consume the exact source SHA
+and registry digest from the build evidence, create the Gitee GitOps PR, read it
+back, and verify that it pins the intended immutable image. For an explicit
+aggregate release command that coordinates steps ④ and ⑤, invoke it once and
+verify its recorded PR result. Do not run a second build or publish after that
+command succeeds. Step ⑥ remains human-only.
+
 ## Techniques
 
 - Sub-repo fix alone ≠ production — the aggregate submodule pointer must move too.

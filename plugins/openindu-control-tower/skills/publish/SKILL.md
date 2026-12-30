@@ -7,16 +7,22 @@ disable-model-invocation: true
 
 # /publish — Publish through infra-deploy
 
+Call `/principle` and `/route` first. Load the release role.
+
 For an explicit website `/release`, follow the website repository's
 `.claude/commands/release.md` and use its `scripts/release.py` once.
 Backend, admin and portal share the website commit. Only Studio is a
 submodule and it ships independently. Use Aliyun ACR exclusively.
-Reuse the recorded release evidence. A standalone `/build` or `/publish`
-does not authorize the combined operation.
+The combined website release includes both the ACR image push and the
+`openIndu/infra-deploy` Gitee PR. Do not stop at a successful image push: read
+the created PR back and verify its source commit, manifest diff and immutable
+image tags. Do not push to GHCR or publish `latest`. Reuse the recorded release
+evidence. A standalone `/build` or `/publish` does not authorize the combined
+operation.
 
-Call `/principle` and `/route`. Load the release role. REASON: choose the exact
-manifest delta and rollback. EXECUTE: verify build evidence, edit the GitOps
-branch, submit its PR and read it back. Production apply remains human-only.
+REASON: choose the exact manifest delta and rollback. EXECUTE: verify build
+evidence, edit the GitOps branch, submit its PR and read it back. Production
+apply remains human-only.
 
 ## Product evidence and target
 

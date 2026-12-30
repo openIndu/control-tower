@@ -7,16 +7,22 @@ disable-model-invocation: true
 
 # /build — Image build and push (RULE 11 step ④)
 
+**Call `/principle` first** (RULE 1).
+
 For an explicit website `/release`, follow the website repository's
 `.claude/commands/release.md` and use its `scripts/release.py` once.
 Backend, admin and portal share the website commit. Only Studio is a
-submodule and it ships independently. Use Aliyun ACR exclusively.
-Reuse the recorded release evidence. A standalone `/build` or `/publish`
-does not authorize the combined operation.
+submodule and it ships independently. Use Aliyun ACR exclusively and tag each
+image with the 7-character website commit prefix. Do not push `latest` or
+publish these images to GHCR.
+The website release is complete only after that script has also created and
+read back the Gitee `openIndu/infra-deploy` PR for the image references. Reuse
+the recorded release evidence. A standalone `/build` or `/publish` does not
+authorize the combined operation.
 
 Build a Docker image for an openIndu service and push it to the Aliyun Container Registry. This is step ④ of the RULE 11 delivery pipeline.
 
-**Call `/principle` first** (RULE 1). This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
+This skill is typically used in the **aggregate repo** (`openindu-website`) which holds the Docker Compose stack and component directories. For repos outside the website aggregate (studio/platform/controller), adapt the build context per that repo's `Dockerfile` location.
 
 ---
 
@@ -49,13 +55,11 @@ Use `/route <service-name>` to get the service's `image` registry path. If no im
 
 Default tag: the **full SHA of the actual checked-out source commit**, validated against the passing test record. Never label a working-directory build using a different `origin/main` commit. This is what the manifests in the gitops repo pin, so the tag is traceable straight back to a commit — `grep image: <gitops>/**.yaml` should always land on a resolvable SHA.
 
-Deployments must pin an immutable tag; **never point a Deployment at `:latest`** (inspector flags it as image-tag drift). That is a constraint on the manifest, not on what you push: if a manifest still pins a moving tag, keep publishing that tag alongside the SHA until the manifest is fixed, otherwise the build silently stops reaching that workload. Check before you drop a tag:
+Deployments must pin an immutable tag; **never point a Deployment at `:latest`** (inspector flags it as image-tag drift). Before building, inspect every target workload in the GitOps repo. If a manifest still pins a moving tag, include changing that reference to the new immutable commit tag in the `/publish` PR; do not push a moving tag to work around a stale manifest.
 
 ```bash
 grep -rn "image:.*<service>" <gitops-repo>/
 ```
-
-> Known case: `infra-deploy/openIndu-website/rag-server.yaml` pins `openindu-backend:latest`. Until it is re-pinned to a SHA, backend builds must push both `:latest` and the SHA.
 
 ## 3. Build
 
